@@ -1,0 +1,75 @@
+{
+  "schema": "attexa.actionlease.cross-repo-golden.v1",
+  "canonicalization": "rfc8785-jcs-v1",
+  "jcs": {
+    "domain": "actionlease/receipt/v1",
+    "value": {
+      "domain": "actionlease/receipt/v1",
+      "version": 1,
+      "canonicalization": "rfc8785-jcs-v1",
+      "receipt_id": "00000000000000000000000000000001"
+    },
+    "canonical": "{\"canonicalization\":\"rfc8785-jcs-v1\",\"domain\":\"actionlease/receipt/v1\",\"receipt_id\":\"00000000000000000000000000000001\",\"version\":1}",
+    "preimage_sha256": "a9ad7ced4de967a4356c98f93bea60eacd40260d1bfd128b170464cb0a0ad966"
+  },
+  "receipt_chain": {
+    "signer_fingerprint": "1111111111111111111111111111111111111111111111111111111111111111",
+    "digest": "12eff1708654fe279d84dfca5cc7008055b81df46c4f00a4adc20656e9a18728",
+    "chain_id": "12eff1708654fe279d84dfca"
+  },
+  "github_issue": {
+    "owner": "amotivv-inc",
+    "repository": "canary",
+    "policy": {
+      "version": 1,
+      "scheme": "https",
+      "host": "api.github.com",
+      "port": "443",
+      "methods": ["POST"],
+      "paths": ["/repos/amotivv-inc/canary/issues"],
+      "max_request_bytes": 65536,
+      "max_response_bytes": 1048576,
+      "timeout_ms": 15000,
+      "allow_private_network": false,
+      "request_headers": ["Accept", "Content-Type", "X-Github-Api-Version"],
+      "required_headers": {
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json",
+        "X-Github-Api-Version": "2022-11-28"
+      },
+      "worker_response_mode": "metadata_only",
+      "credential_aliases": ["github-issues"]
+    },
+    "credential": {
+      "alias": "github-issues",
+      "authority": "github-app-installation:amotivv-inc/canary",
+      "value_prefix": "ghs_",
+      "type": "bearer",
+      "env": "",
+      "file": "/etc/actionlease/credentials/github-issues.token",
+      "username_env": "",
+      "header": "",
+      "version": 1
+    },
+    "request": {
+      "title": "Bound issue",
+      "body": "created by a test",
+      "headers": {
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json",
+        "X-Github-Api-Version": "2022-11-28"
+      },
+      "execution": {
+        "method": "POST",
+        "url": "https://api.github.com:443/repos/amotivv-inc/canary/issues",
+        "body_sha256": "10f48af75744f7e4d49ff633640556b15bfc6ae4b6e75fd692144683b526af15",
+        "request_headers_digest": "90ee52046d743977593164880fe4dff008276ec2d8ddbc77960f7923f82e52ef",
+        "body_size": 50
+      }
+    },
+    "policy_digest": "ffe41b38a148f586cfbc900eae13ac3960c1cf926292d23660c89c875443a3ab",
+    "credential_digest": "44aeab491c312d50482420ae7b61047f9c82d24c348a75564a49fb21d5aae7bc",
+    "request_digest": "b038e273644e1a99e872da937db922c3c21cd2202226fc2a44adb8f540fe896e"
+  },
+  "legacy_execution_request_digest": "b061bd01c797d03a9fedf9ddee3b9138d1e34c1fd54997aad75efdbd4dc38e26"
+}

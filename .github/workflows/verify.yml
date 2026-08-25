@@ -1,0 +1,39 @@
+name: verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Verify fixture bytes and strict JSON
+        run: |
+          sha256sum --check SHA256SUMS
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          def strict_pairs(items):
+              keys = [key for key, _ in items]
+              if len(keys) != len(set(keys)):
+                  raise ValueError("duplicate JSON key")
+              return dict(items)
+
+          path = Path("v1/actionlease-v2-golden.json")
+          value = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=strict_pairs)
+          if value.get("schema") != "attexa.actionlease.cross-repo-golden.v1":
+              raise SystemExit("unexpected fixture schema")
+          if value.get("canonicalization") != "rfc8785-jcs-v1":
+              raise SystemExit("unexpected canonicalization")
+          PY
