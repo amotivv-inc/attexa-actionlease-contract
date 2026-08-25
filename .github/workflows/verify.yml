@@ -36,4 +36,12 @@ jobs:
               raise SystemExit("unexpected fixture schema")
           if value.get("canonicalization") != "rfc8785-jcs-v1":
               raise SystemExit("unexpected canonicalization")
+          evidence = value.get("evidence", {})
+          if set(evidence) != {
+              "test_only_seed_base64url", "public_key_base64url",
+              "signer_fingerprint", "receipt_canonical", "receipt_envelope",
+              "receipt_envelope_digest", "checkpoint_canonical",
+              "checkpoint_envelope",
+          }:
+              raise SystemExit("unexpected evidence vector shape")
           PY

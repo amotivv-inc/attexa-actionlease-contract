@@ -11,13 +11,16 @@ expected outputs for:
 
 - RFC 8785 canonicalization and domain-separated preimages;
 - receipt-chain identity;
+- deterministic test-only receipt and scoped-checkpoint signatures;
+- the signed receipt-envelope digest bound by the checkpoint;
 - the exact GitHub issue policy and credential descriptor;
 - request source, headers, body, execution tuple, and current/legacy digests.
 
 Consumers must pin a full commit SHA and SHA-256, vendor the exact bytes, and
 verify that the pinned commit is reachable from protected `main`. This repository
-contains no credentials, bearer leases, private keys, production authority, or
-customer data.
+contains no credentials, bearer leases, production keys, production authority,
+or customer data. The fixture's labeled test-only seed is public deterministic
+input and must never be used outside interoperability tests.
 
 ## Change Policy
 
