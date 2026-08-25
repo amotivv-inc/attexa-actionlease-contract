@@ -1,0 +1,126 @@
+{
+  "schema": "attexa.actionlease.github-issue-close-golden.v1",
+  "canonicalization": "rfc8785-jcs-v1",
+  "actionlease_profile": {
+    "profile_id": "close-canary-issue",
+    "descriptor": {
+      "kind": "github_issue_close_v1",
+      "version": 1,
+      "owner": "amotivv-inc",
+      "repository": "canary",
+      "issue_number": 1,
+      "credential_alias": "github-issues",
+      "method": "PATCH",
+      "url": "https://api.github.com:443/repos/amotivv-inc/canary/issues/1",
+      "body_sha256": "f8022682813fe30d2cc9e04bce93a4a7a6d0380765062f364454943f104dcb53",
+      "body_size": 18,
+      "request_headers": {
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json",
+        "X-Github-Api-Version": "2022-11-28"
+      },
+      "request_headers_digest": "90ee52046d743977593164880fe4dff008276ec2d8ddbc77960f7923f82e52ef",
+      "closure_method": "GET",
+      "closure_url": "https://api.github.com:443/repos/amotivv-inc/canary/issues/1",
+      "closure_status": 200,
+      "closure_state": "closed",
+      "closure_max_attempts": 1,
+      "timeout_ms": 15000,
+      "max_response_bytes": 1048576,
+      "worker_response_mode": "metadata_only",
+      "allow_private_network": false,
+      "max_settlement_horizon_seconds": 600
+    },
+    "digest": "6059c607b4fc83ba8969bee986deaed23b84ee06b671512526d22397eb3b0f1c"
+  },
+  "credential": {
+    "descriptor": {
+      "alias": "github-issues",
+      "authority": "github-app-installation:amotivv-inc/canary",
+      "value_prefix": "ghs_",
+      "type": "bearer",
+      "env": "",
+      "file": "/etc/actionlease/credentials/github-issues.token",
+      "username_env": "",
+      "header": "",
+      "version": 1
+    },
+    "digest": "44aeab491c312d50482420ae7b61047f9c82d24c348a75564a49fb21d5aae7bc"
+  },
+  "mutation": {
+    "body": {"state": "closed"},
+    "headers": {
+      "Accept": "application/vnd.github+json",
+      "Content-Type": "application/json",
+      "X-Github-Api-Version": "2022-11-28"
+    },
+    "execution": {
+      "method": "PATCH",
+      "url": "https://api.github.com:443/repos/amotivv-inc/canary/issues/1",
+      "body_sha256": "f8022682813fe30d2cc9e04bce93a4a7a6d0380765062f364454943f104dcb53",
+      "request_headers_digest": "90ee52046d743977593164880fe4dff008276ec2d8ddbc77960f7923f82e52ef",
+      "body_size": 18
+    },
+    "request_digest": "75957fdf9df8ca43e7675a5345651b51d1d4fc15cbd9a48cfb7738ff23d91a9f"
+  },
+  "closure": {
+    "request": {
+      "method": "GET",
+      "url": "https://api.github.com:443/repos/amotivv-inc/canary/issues/1"
+    },
+    "request_digest": "87bd3dd237f37809a97b6d39d696ea80a156cd784191152188cfc23cc9bb9085",
+    "expected_status": 200,
+    "top_level_state": "closed",
+    "max_attempts": 1
+  },
+  "fleet_profile": {
+    "descriptor": {
+      "version": "attexa.fleet.actionlease-profile.v3",
+      "binary_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "signer_fingerprint": "1111111111111111111111111111111111111111111111111111111111111111",
+      "expected_uid": 1100,
+      "deployment_id": "fleet-canary",
+      "authority_epoch": "actionlease-http-v2:rfc8785-jcs-v1:33333333333333333333333333333333:1111111111111111111111111111111111111111111111111111111111111111",
+      "key_enrollment_id": "33333333333333333333333333333333",
+      "lease_hmac_fingerprint": "4444444444444444444444444444444444444444444444444444444444444444",
+      "fleet_authority_signer_fingerprint": "5555555555555555555555555555555555555555555555555555555555555555",
+      "fleet_state_dir": "/var/lib/agent-fleet/action-state",
+      "github_issue_close": {
+        "profile_id": "close-canary-issue",
+        "credential_alias": "github-issues",
+        "credential_authority": "github-app-installation:amotivv-inc/canary",
+        "credential_file": "/etc/actionlease/credentials/github-issues.token",
+        "owner": "amotivv-inc",
+        "repository": "canary",
+        "issue_number": 1,
+        "lease_ttl_seconds": 120,
+        "settlement_horizon_seconds": 600
+      }
+    },
+    "digest": "b4e3b690f9c7491ea9339628f3925b1931d116548c848a4934bbbb8252db3f35"
+  },
+  "fleet_request": {
+    "value": {
+      "version": "attexa.fleet.github-issue-close-request.v1",
+      "kind": "github_issue_close_v1",
+      "profile_id": "close-canary-issue",
+      "owner": "amotivv-inc",
+      "repository": "canary",
+      "issue_number": 1,
+      "mutation": "patch_state_closed",
+      "closure": "get_top_level_state_equals_closed_once"
+    },
+    "digest": "0be6434185c4734b6be037460515d42b5290de71cf285df5f05f6da2a9d45e0a"
+  },
+  "limitations": [
+    "actionlease_local_state_is_not_worm",
+    "closure_observation_does_not_prove_causality",
+    "closure_observation_is_point_in_time",
+    "closure_response_body_not_retained",
+    "embedded_actionlease_public_key_requires_external_pin",
+    "embedded_fleet_public_key_requires_external_pin",
+    "github_credential_scope_and_expiry_are_externally_provisioned",
+    "upstream_and_guest_outside_actionlease_trust_boundary",
+    "witness_publication_not_part_of_core"
+  ]
+}

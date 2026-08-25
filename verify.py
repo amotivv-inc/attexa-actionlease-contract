@@ -8,6 +8,7 @@ import tempfile
 
 
 FIXTURE = Path("v1/actionlease-v2-golden.json")
+TYPED_FIXTURE = Path("v2/github-issue-close-golden.json")
 ED25519_PKCS8_PREFIX = bytes.fromhex("302e020100300506032b657004220420")
 ED25519_SPKI_PREFIX = bytes.fromhex("302a300506032b6570032100")
 
@@ -209,5 +210,102 @@ require(
     == value["legacy_execution_request_digest"],
     "legacy execution-request digest mismatch",
 )
+
+typed = json.loads(TYPED_FIXTURE.read_text(encoding="utf-8"), object_pairs_hook=strict_pairs)
+require(
+    set(typed) == {
+        "schema", "canonicalization", "actionlease_profile", "credential",
+        "mutation", "closure", "fleet_profile", "fleet_request", "limitations",
+    },
+    "unexpected typed-close fixture shape",
+)
+require(
+    typed["schema"] == "attexa.actionlease.github-issue-close-golden.v1"
+    and typed["canonicalization"] == "rfc8785-jcs-v1",
+    "unexpected typed-close fixture authority",
+)
+action_profile = typed["actionlease_profile"]
+profile_descriptor = action_profile["descriptor"]
+require(
+    domain_digest("actionlease/action-profile/v1", profile_descriptor)
+    == action_profile["digest"],
+    "typed ActionLease profile digest mismatch",
+)
+typed_credential = typed["credential"]
+require(
+    domain_digest("actionlease/credential/v1", typed_credential["descriptor"])
+    == typed_credential["digest"],
+    "typed credential digest mismatch",
+)
+mutation = typed["mutation"]
+typed_body = json.dumps(mutation["body"], sort_keys=True, separators=(",", ":")).encode()
+typed_headers = mutation["headers"]
+typed_header_bytes = "".join(f"{name}:{typed_headers[name]}\n" for name in sorted(typed_headers)).encode()
+require(typed_body == b'{"state":"closed"}', "typed close body is not exact")
+require(digest(typed_body) == mutation["execution"]["body_sha256"], "typed body digest mismatch")
+require(len(typed_body) == mutation["execution"]["body_size"] == 18, "typed body size mismatch")
+require(
+    digest(typed_header_bytes) == mutation["execution"]["request_headers_digest"],
+    "typed header digest mismatch",
+)
+require(
+    domain_digest("actionlease/execution-request/v1", mutation["execution"])
+    == mutation["request_digest"],
+    "typed execution-request digest mismatch",
+)
+closure = typed["closure"]
+require(
+    domain_digest("actionlease/closure-request/v1", closure["request"])
+    == closure["request_digest"],
+    "typed closure-request digest mismatch",
+)
+require(
+    profile_descriptor["url"] == mutation["execution"]["url"]
+    == profile_descriptor["closure_url"] == closure["request"]["url"],
+    "typed mutation and closure targets differ",
+)
+require(
+    profile_descriptor["body_sha256"] == mutation["execution"]["body_sha256"]
+    and profile_descriptor["body_size"] == mutation["execution"]["body_size"]
+    and profile_descriptor["request_headers"] == typed_headers
+    and profile_descriptor["request_headers_digest"] == mutation["execution"]["request_headers_digest"],
+    "typed profile does not bind the exact mutation",
+)
+require(
+    profile_descriptor["closure_method"] == closure["request"]["method"] == "GET"
+    and profile_descriptor["closure_status"] == closure["expected_status"] == 200
+    and profile_descriptor["closure_state"] == closure["top_level_state"] == "closed"
+    and profile_descriptor["closure_max_attempts"] == closure["max_attempts"] == 1,
+    "typed profile does not bind the exact closure",
+)
+fleet_profile = typed["fleet_profile"]
+require(
+    domain_digest("attexa/fleet/actionlease-profile/v3", fleet_profile["descriptor"])
+    == fleet_profile["digest"],
+    "Fleet typed-profile digest mismatch",
+)
+fleet_request = typed["fleet_request"]
+require(
+    domain_digest("attexa/fleet/actionlease-operation-request/v3", fleet_request["value"])
+    == fleet_request["digest"],
+    "Fleet typed-request digest mismatch",
+)
+require(
+    fleet_request["value"]["profile_id"] == action_profile["profile_id"]
+    == fleet_profile["descriptor"]["github_issue_close"]["profile_id"],
+    "typed profile IDs differ",
+)
+expected_limitations = sorted([
+    "actionlease_local_state_is_not_worm",
+    "closure_observation_does_not_prove_causality",
+    "closure_observation_is_point_in_time",
+    "closure_response_body_not_retained",
+    "embedded_actionlease_public_key_requires_external_pin",
+    "embedded_fleet_public_key_requires_external_pin",
+    "github_credential_scope_and_expiry_are_externally_provisioned",
+    "upstream_and_guest_outside_actionlease_trust_boundary",
+    "witness_publication_not_part_of_core",
+])
+require(typed["limitations"] == expected_limitations, "portable evidence limitations mismatch")
 
 print("ActionLease contract fixture passed semantic and cryptographic verification")
