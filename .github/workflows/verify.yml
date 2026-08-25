@@ -20,28 +20,4 @@ jobs:
       - name: Verify fixture bytes and strict JSON
         run: |
           sha256sum --check SHA256SUMS
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
-
-          def strict_pairs(items):
-              keys = [key for key, _ in items]
-              if len(keys) != len(set(keys)):
-                  raise ValueError("duplicate JSON key")
-              return dict(items)
-
-          path = Path("v1/actionlease-v2-golden.json")
-          value = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=strict_pairs)
-          if value.get("schema") != "attexa.actionlease.cross-repo-golden.v1":
-              raise SystemExit("unexpected fixture schema")
-          if value.get("canonicalization") != "rfc8785-jcs-v1":
-              raise SystemExit("unexpected canonicalization")
-          evidence = value.get("evidence", {})
-          if set(evidence) != {
-              "test_only_seed_base64url", "public_key_base64url",
-              "signer_fingerprint", "receipt_canonical", "receipt_envelope",
-              "receipt_envelope_digest", "checkpoint_canonical",
-              "checkpoint_envelope",
-          }:
-              raise SystemExit("unexpected evidence vector shape")
-          PY
+          python3 verify.py
