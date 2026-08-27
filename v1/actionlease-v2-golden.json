@@ -17,6 +17,63 @@
     "digest": "12eff1708654fe279d84dfca5cc7008055b81df46c4f00a4adc20656e9a18728",
     "chain_id": "12eff1708654fe279d84dfca"
   },
+  "evidence": {
+    "test_only_seed_base64url": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+    "public_key_base64url": "A6EHv_POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg",
+    "signer_fingerprint": "56475aa75463474c0285df5dbf2bcab73da651358839e9b77481b2eab107708c",
+    "receipt_canonical": "{\"actor_id\":\"golden-worker\",\"attempt_id\":\"00000000000000000000000000000002\",\"canonicalization\":\"rfc8785-jcs-v1\",\"chain_id\":\"4ca013745c5bd2739dd5497d\",\"credential_alias\":\"github-issues\",\"credential_authority\":\"github-app-installation:amotivv-inc/canary\",\"credential_digest\":\"44aeab491c312d50482420ae7b61047f9c82d24c348a75564a49fb21d5aae7bc\",\"decision\":\"allowed\",\"domain\":\"actionlease/receipt/v1\",\"finished_at\":\"2026-08-24T00:00:00Z\",\"kind\":\"execution\",\"lease_digest\":\"b544a7686d1186680a9d8f24ff542b00d8ae60da4dd2613a38f6292a8337cc37\",\"mission_id\":\"golden-mission\",\"operation_id\":\"golden-operation\",\"policy_digest\":\"ffe41b38a148f586cfbc900eae13ac3960c1cf926292d23660c89c875443a3ab\",\"previous_digest\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"reason\":\"upstream_response\",\"receipt_id\":\"00000000000000000000000000000001\",\"request_digest\":\"b038e273644e1a99e872da937db922c3c21cd2202226fc2a44adb8f540fe896e\",\"response_digest\":\"\",\"response_size\":0,\"result\":\"upstream_response\",\"sequence\":1,\"signer_fingerprint\":\"56475aa75463474c0285df5dbf2bcab73da651358839e9b77481b2eab107708c\",\"started_at\":\"2026-08-24T00:00:00Z\",\"trust_boundary\":\"Observed and signed by the host-side ActionLease broker; the worker and upstream remain outside its trust boundary.\",\"upstream_reachability\":\"observed\",\"upstream_status\":201,\"version\":1}",
+    "receipt_envelope": {
+      "receipt": {
+        "domain": "actionlease/receipt/v1",
+        "version": 1,
+        "canonicalization": "rfc8785-jcs-v1",
+        "kind": "execution",
+        "receipt_id": "00000000000000000000000000000001",
+        "chain_id": "4ca013745c5bd2739dd5497d",
+        "sequence": 1,
+        "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "operation_id": "golden-operation",
+        "lease_digest": "b544a7686d1186680a9d8f24ff542b00d8ae60da4dd2613a38f6292a8337cc37",
+        "policy_digest": "ffe41b38a148f586cfbc900eae13ac3960c1cf926292d23660c89c875443a3ab",
+        "mission_id": "golden-mission",
+        "actor_id": "golden-worker",
+        "credential_alias": "github-issues",
+        "credential_authority": "github-app-installation:amotivv-inc/canary",
+        "credential_digest": "44aeab491c312d50482420ae7b61047f9c82d24c348a75564a49fb21d5aae7bc",
+        "request_digest": "b038e273644e1a99e872da937db922c3c21cd2202226fc2a44adb8f540fe896e",
+        "decision": "allowed",
+        "reason": "upstream_response",
+        "upstream_status": 201,
+        "result": "upstream_response",
+        "response_digest": "",
+        "response_size": 0,
+        "started_at": "2026-08-24T00:00:00Z",
+        "finished_at": "2026-08-24T00:00:00Z",
+        "upstream_reachability": "observed",
+        "signer_fingerprint": "56475aa75463474c0285df5dbf2bcab73da651358839e9b77481b2eab107708c",
+        "trust_boundary": "Observed and signed by the host-side ActionLease broker; the worker and upstream remain outside its trust boundary.",
+        "attempt_id": "00000000000000000000000000000002"
+      },
+      "signature": "OVwaZnwUn-ZLPDtzG_e9D4yROTpolzxoFPJNEc6GnjkbrtcZXtMdNm62yZL6C3skiwWXeiMpjpBpkNvYNjvSDA"
+    },
+    "receipt_envelope_digest": "b5c9e2caf8958a76c416af52960f3580439d51f01b4ec7ab4ca5cb846bc5ced4",
+    "checkpoint_canonical": "{\"canonicalization\":\"rfc8785-jcs-v1\",\"chain_id\":\"4ca013745c5bd2739dd5497d\",\"domain\":\"actionlease/checkpoint/v1\",\"kind\":\"receipt_anchor\",\"latest_receipt_digest\":\"b5c9e2caf8958a76c416af52960f3580439d51f01b4ec7ab4ca5cb846bc5ced4\",\"latest_sequence\":1,\"receipt_id\":\"00000000000000000000000000000001\",\"signer_fingerprint\":\"56475aa75463474c0285df5dbf2bcab73da651358839e9b77481b2eab107708c\",\"timestamp\":\"2026-08-24T00:00:00Z\",\"version\":1}",
+    "checkpoint_envelope": {
+      "checkpoint": {
+        "domain": "actionlease/checkpoint/v1",
+        "version": 1,
+        "canonicalization": "rfc8785-jcs-v1",
+        "kind": "receipt_anchor",
+        "receipt_id": "00000000000000000000000000000001",
+        "chain_id": "4ca013745c5bd2739dd5497d",
+        "latest_sequence": 1,
+        "latest_receipt_digest": "b5c9e2caf8958a76c416af52960f3580439d51f01b4ec7ab4ca5cb846bc5ced4",
+        "signer_fingerprint": "56475aa75463474c0285df5dbf2bcab73da651358839e9b77481b2eab107708c",
+        "timestamp": "2026-08-24T00:00:00Z"
+      },
+      "signature": "LZ2x4ppG_O46aI0YO5u4eoFJs1FeE2lRHTuHygJd5YVIGzPmwWgL-0seHZpkWzvYvAxwn874yTceX4bnfeDDDg"
+    }
+  },
   "github_issue": {
     "owner": "amotivv-inc",
     "repository": "canary",
