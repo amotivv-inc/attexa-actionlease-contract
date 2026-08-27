@@ -16,6 +16,11 @@ expected outputs for:
 - the exact GitHub issue policy and credential descriptor;
 - request source, headers, body, execution tuple, and current/legacy digests.
 
+`v2/github-issue-close-golden.json` is the additive typed-profile fixture. It
+fixes one issue target, exact PATCH and one-GET closure commitments, the complete
+ActionLease profile descriptor, Fleet deployment/profile authority, zero-argument
+Fleet request, and the mandatory portable-envelope limitation set.
+
 Consumers must pin a full commit SHA and SHA-256, vendor the exact bytes, and
 verify that the pinned commit is reachable from protected `main`. This repository
 contains no credentials, bearer leases, production keys, production authority,
